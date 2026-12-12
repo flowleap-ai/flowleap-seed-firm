@@ -46,7 +46,7 @@ const SECRETS = [
   ['an e-mail address', /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/],
 ]
 const PUBLIC_SOURCES = ['seed', 'family', 'applicant']
-const PUBLIC_TOOLS = ['get_register_biblio', 'get_register_events', 'get_legal_status']
+const PUBLIC_TOOLS = ['get_register_biblio', 'get_register_events', 'get_legal_status', 'get_bibliography']
 const SNAPSHOT_FIELDS = ['body', 'fetchedAt', 'input', 'sha256', 'source', 'tool']
 
 /**

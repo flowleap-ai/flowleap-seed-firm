@@ -4,7 +4,8 @@
   "tools": [
     "get_register_biblio",
     "get_register_events",
-    "get_legal_status"
+    "get_legal_status",
+    "get_bibliography"
   ],
   "applications": [
     {

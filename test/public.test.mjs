@@ -43,7 +43,7 @@ test('the list holds the 7 seed matters, 2 of their EPO family members and 30 mo
   for (const client of ['wago', 'phoenix', 'renishaw']) assert.equal(set.applications.filter(a => a.client === client).length, 13, client)
   assert.deepEqual(set.applications.filter(a => a.source === 'seed').map(a => a.application).sort(), loadSeed().matters.map(m => m.application))
   assert.deepEqual(set.applications.filter(a => a.source === 'family').map(a => [a.application, a.familyOf]), [['EP14724725', 'EP22213933'], ['EP22275123', 'EP23771920']])
-  assert.deepEqual(set.tools, ['get_register_biblio', 'get_register_events', 'get_legal_status'])
+  assert.deepEqual(set.tools, ['get_register_biblio', 'get_register_events', 'get_legal_status', 'get_bibliography'])
 })
 
 test('before the first fetch the check names one open item of the set and no error', () => {
@@ -52,10 +52,10 @@ test('before the first fetch the check names one open item of the set and no err
   assert.equal(open.filter(item => item.startsWith('public:')).length, 1)
 })
 
-test('a fetch writes the three snapshots of each application, and the check then passes with no open item of the set', () => {
+test('a fetch writes the four snapshots of each application, and the check then passes with no open item of the set', () => {
   const root = copy()
-  assert.deepEqual(fetchPublic({ root, call: fakeCall(), log: quiet }), { written: 117, unchanged: 0 })
-  assert.equal(registerFiles(root).length, 117)
+  assert.deepEqual(fetchPublic({ root, call: fakeCall(), log: quiet }), { written: 156, unchanged: 0 })
+  assert.equal(registerFiles(root).length, 156)
   const snapshot = JSON.parse(readFileSync(join(root, 'public', 'register', 'EP19217537', 'get_register_events.json'), 'utf8'))
   assert.deepEqual(Object.keys(snapshot).sort(), ['body', 'fetchedAt', 'input', 'sha256', 'source', 'tool'])
   assert.deepEqual(snapshot.input, { patent_number: 'EP3680908' })
@@ -68,10 +68,10 @@ test('a second fetch on an unchanged register writes nothing; a changed answer r
   const root = copy()
   fetchPublic({ root, call: fakeCall(), log: quiet })
   const before = Object.fromEntries(registerFiles(root).map(f => [f, readFileSync(join(root, 'public', 'register', f), 'utf8')]))
-  assert.deepEqual(fetchPublic({ root, call: fakeCall(), log: quiet }), { written: 0, unchanged: 117 })
+  assert.deepEqual(fetchPublic({ root, call: fakeCall(), log: quiet }), { written: 0, unchanged: 156 })
   for (const [f, text] of Object.entries(before)) assert.equal(readFileSync(join(root, 'public', 'register', f), 'utf8'), text, f)
   const granted = fakeCall((body, tool, input) => (input.patent_number === 'EP4402758' && tool === 'get_legal_status' ? { ...body, status: 'The patent has been granted' } : body))
-  assert.deepEqual(fetchPublic({ root, call: granted, log: quiet }), { written: 1, unchanged: 116 })
+  assert.deepEqual(fetchPublic({ root, call: granted, log: quiet }), { written: 1, unchanged: 155 })
   assert.deepEqual(errorsOf(root), [])
 })
 
