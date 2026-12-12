@@ -36,6 +36,12 @@ export const SEED_ROOT = dirname(fileURLToPath(import.meta.url))
  *   documents: SeedDocument[], register: Record<string, RegisterSnapshot> }} Matter
  * @typedef {{ id: string, kind: 'deadline' | 'document' | 'sharing', matter: string, rows?: number[], users?: string[],
  *   date?: string, summary: string }} SeedCase
+ * @typedef {{ application: string, publication: string, client: string, source: 'seed' | 'family' | 'applicant',
+ *   familyOf?: string, note: string }} PublicApplication
+ *   One EP application of the public seed (F47): its application number, its EP publication number without the kind code
+ *   (the FlowLeap tools resolve it), the seed client that is its applicant, and why it is in the set.
+ * @typedef {{ selectedAt: string, selectedWith: string, tools: string[],
+ *   applications: (PublicApplication & { dir: string, register: Record<string, RegisterSnapshot> })[] }} PublicSet
  * @typedef {{ root: string, firm: { name: string, note: string, tenantId: string, domain: string },
  *   users: User[], groups: Group[], clients: Client[], clocks: { default: string, clocks: Record<string, string> },
  *   matters: Matter[], cases: SeedCase[] }} Seed
@@ -74,6 +80,25 @@ export function loadSeed(root = SEED_ROOT) {
     matters,
     cases: readJson(join(root, 'cases.json')),
   }
+}
+
+/**
+ * Reads the set of the public seed (F47): `public/applications.json` and the snapshots in `public/register/<application>/`.
+ * It checks nothing; `check/check-seed.mjs` does. An application with no snapshot yet has an empty `register`.
+ * @param {string} [root] - The package directory; a test passes a modified copy.
+ * @returns {PublicSet} The list and its snapshots.
+ */
+export function loadPublic(root = SEED_ROOT) {
+  const list = readJson(join(root, 'public', 'applications.json'))
+  const applications = list.applications.map(application => {
+    const dir = join(root, 'public', 'register', application.application)
+    const register = existsSync(dir)
+      ? Object.fromEntries(readdirSync(dir).filter(name => name.endsWith('.json')).sort()
+        .map(name => [name.slice(0, -'.json'.length), readJson(join(dir, name))]))
+      : {}
+    return { ...application, dir, register }
+  })
+  return { ...list, applications }
 }
 
 /**

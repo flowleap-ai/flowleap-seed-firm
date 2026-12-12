@@ -1,0 +1,286 @@
+{
+  "selectedAt": "2026-12-12",
+  "selectedWith": "FlowLeap MCP server: get_family (country EP) for the 7 seed matters, and search_register by applicant. The note gives the register status on that day; the snapshot holds the status of its fetch.",
+  "tools": [
+    "get_register_biblio",
+    "get_register_events",
+    "get_legal_status"
+  ],
+  "applications": [
+    {
+      "application": "EP20706232",
+      "publication": "EP3935617",
+      "client": "phoenix",
+      "source": "seed",
+      "note": "Seed matter: pending"
+    },
+    {
+      "application": "EP21755382",
+      "publication": "EP4189782",
+      "client": "wago",
+      "source": "seed",
+      "note": "Seed matter: granted"
+    },
+    {
+      "application": "EP21810318",
+      "publication": "EP4248526",
+      "client": "phoenix",
+      "source": "seed",
+      "note": "Seed matter: granted, opposition"
+    },
+    {
+      "application": "EP22213933",
+      "publication": "EP4170443",
+      "client": "wago",
+      "source": "seed",
+      "note": "Seed matter: pending divisional"
+    },
+    {
+      "application": "EP23755468",
+      "publication": "EP4569300",
+      "client": "renishaw",
+      "source": "seed",
+      "note": "Seed matter: pending"
+    },
+    {
+      "application": "EP23771920",
+      "publication": "EP4584557",
+      "client": "renishaw",
+      "source": "seed",
+      "note": "Seed matter: pending"
+    },
+    {
+      "application": "EP24166597",
+      "publication": "EP4443656",
+      "client": "wago",
+      "source": "seed",
+      "note": "Seed matter: examination in progress"
+    },
+    {
+      "application": "EP14724725",
+      "publication": "EP2997427",
+      "client": "wago",
+      "source": "family",
+      "familyOf": "EP22213933",
+      "note": "Granted parent of the divisional EP22213933"
+    },
+    {
+      "application": "EP22275123",
+      "publication": "EP4336149",
+      "client": "renishaw",
+      "source": "family",
+      "familyOf": "EP23771920",
+      "note": "EP priority application of EP23771920; deemed withdrawn"
+    },
+    {
+      "application": "EP19217537",
+      "publication": "EP3680908",
+      "client": "wago",
+      "source": "applicant",
+      "note": "Granted; an opposition was filed on 2026-05-20"
+    },
+    {
+      "application": "EP16794300",
+      "publication": "EP3375045",
+      "client": "wago",
+      "source": "applicant",
+      "note": "Granted; the opposition of Phoenix Contact was rejected"
+    },
+    {
+      "application": "EP22153970",
+      "publication": "EP4037105",
+      "client": "wago",
+      "source": "applicant",
+      "note": "Granted"
+    },
+    {
+      "application": "EP25203946",
+      "publication": "EP4645604",
+      "client": "wago",
+      "source": "applicant",
+      "note": "Granted divisional"
+    },
+    {
+      "application": "EP25194565",
+      "publication": "EP4622009",
+      "client": "wago",
+      "source": "applicant",
+      "note": "Grant of patent is intended"
+    },
+    {
+      "application": "EP22814282",
+      "publication": "EP4402758",
+      "client": "wago",
+      "source": "applicant",
+      "note": "Examination is in progress"
+    },
+    {
+      "application": "EP24166598",
+      "publication": "EP4443660",
+      "client": "wago",
+      "source": "applicant",
+      "note": "Examination is in progress; filed on the same day as EP24166597"
+    },
+    {
+      "application": "EP24721654",
+      "publication": "EP4702623",
+      "client": "wago",
+      "source": "applicant",
+      "note": "Request for examination was made"
+    },
+    {
+      "application": "EP22708824",
+      "publication": "EP4292171",
+      "client": "wago",
+      "source": "applicant",
+      "note": "Deemed to be withdrawn"
+    },
+    {
+      "application": "EP20707404",
+      "publication": "EP3931579",
+      "client": "phoenix",
+      "source": "applicant",
+      "note": "Granted"
+    },
+    {
+      "application": "EP22747287",
+      "publication": "EP4367698",
+      "client": "phoenix",
+      "source": "applicant",
+      "note": "Granted"
+    },
+    {
+      "application": "EP24212990",
+      "publication": "EP4556724",
+      "client": "phoenix",
+      "source": "applicant",
+      "note": "Granted"
+    },
+    {
+      "application": "EP22835445",
+      "publication": "EP4460874",
+      "client": "phoenix",
+      "source": "applicant",
+      "note": "Grant of patent is intended"
+    },
+    {
+      "application": "EP22727830",
+      "publication": "EP4337408",
+      "client": "phoenix",
+      "source": "applicant",
+      "note": "Examination is in progress"
+    },
+    {
+      "application": "EP22730083",
+      "publication": "EP4360081",
+      "client": "phoenix",
+      "source": "applicant",
+      "note": "Examination is in progress; labelling, as the seed matter EP20706232"
+    },
+    {
+      "application": "EP23707757",
+      "publication": "EP4490814",
+      "client": "phoenix",
+      "source": "applicant",
+      "note": "Examination is in progress"
+    },
+    {
+      "application": "EP24217088",
+      "publication": "EP4572023",
+      "client": "phoenix",
+      "source": "applicant",
+      "note": "Examination is in progress"
+    },
+    {
+      "application": "EP23741730",
+      "publication": "EP4559052",
+      "client": "phoenix",
+      "source": "applicant",
+      "note": "Request for examination was made"
+    },
+    {
+      "application": "EP24720538",
+      "publication": "EP4706029",
+      "client": "phoenix",
+      "source": "applicant",
+      "note": "Request for examination was made; labelling"
+    },
+    {
+      "application": "EP20781569",
+      "publication": "EP4041643",
+      "client": "phoenix",
+      "source": "applicant",
+      "note": "Deemed to be withdrawn"
+    },
+    {
+      "application": "EP21746089",
+      "publication": "EP4175781",
+      "client": "renishaw",
+      "source": "applicant",
+      "note": "Granted"
+    },
+    {
+      "application": "EP22731295",
+      "publication": "EP4352473",
+      "client": "renishaw",
+      "source": "applicant",
+      "note": "Granted"
+    },
+    {
+      "application": "EP23813458",
+      "publication": "EP4619839",
+      "client": "renishaw",
+      "source": "applicant",
+      "note": "Granted"
+    },
+    {
+      "application": "EP22704417",
+      "publication": "EP4291857",
+      "client": "renishaw",
+      "source": "applicant",
+      "note": "Examination is in progress; encoder, as the seed matters"
+    },
+    {
+      "application": "EP23748529",
+      "publication": "EP4561792",
+      "client": "renishaw",
+      "source": "applicant",
+      "note": "Request for examination was made"
+    },
+    {
+      "application": "EP24706177",
+      "publication": "EP4662457",
+      "client": "renishaw",
+      "source": "applicant",
+      "note": "Request for examination was made; encoder"
+    },
+    {
+      "application": "EP24808400",
+      "publication": "EP4805688",
+      "client": "renishaw",
+      "source": "applicant",
+      "note": "Request for examination was made; published in 2026"
+    },
+    {
+      "application": "EP23162803",
+      "publication": "EP4435385",
+      "client": "renishaw",
+      "source": "applicant",
+      "note": "Published; encoder"
+    },
+    {
+      "application": "EP23174449",
+      "publication": "EP4467932",
+      "client": "renishaw",
+      "source": "applicant",
+      "note": "Published"
+    },
+    {
+      "application": "EP22275167",
+      "publication": "EP4390328",
+      "client": "renishaw",
+      "source": "applicant",
+      "note": "Refused"
+    }
+  ]
+}
