@@ -12,7 +12,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { FIXTURE_MARK } from '../fetch/make-text-fixtures.mjs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { loadSeed, maySee, SEED_ROOT } from '../index.mjs'
+import { loadPublic, loadSeed, maySee, SEED_ROOT } from '../index.mjs'
 
 const GUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
@@ -35,6 +35,26 @@ export function canonicalJson(value) {
     return `{${Object.keys(value).sort().map(key => `${JSON.stringify(key)}:${canonicalJson(value[key])}`).join(',')}}`
   }
   return JSON.stringify(value)
+}
+
+// F47: the kinds of credential that no snapshot may hold. Register data holds none of them: a hit is a fault of the fetch.
+const SECRETS = [
+  ['a FlowLeap API token', /fl_pat_[A-Za-z0-9]/],
+  ['a bearer token', /\bBearer\s+[A-Za-z0-9._~+/-]{8,}/i],
+  ['a JSON web token', /eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\./],
+  ['a credential field', /"(access_token|refresh_token|id_token|api_?key|authorization|password|client_secret|secret|token)":/i],
+  ['an e-mail address', /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/],
+]
+const PUBLIC_SOURCES = ['seed', 'family', 'applicant']
+const PUBLIC_TOOLS = ['get_register_biblio', 'get_register_events', 'get_legal_status']
+const SNAPSHOT_FIELDS = ['body', 'fetchedAt', 'input', 'sha256', 'source', 'tool']
+
+/**
+ * @param {string} text - The text of a snapshot or of an answer.
+ * @returns {string[]} The kinds of credential in it (never the credential itself).
+ */
+export function secretsIn(text) {
+  return SECRETS.filter(([, pattern]) => pattern.test(text)).map(([kind]) => kind)
 }
 
 const sha256 = data => createHash('sha256').update(data).digest('hex')
@@ -204,7 +224,51 @@ export function checkSeed(root = SEED_ROOT) {
     for (const user of seedCase.users ?? []) if (!users.has(user)) errors.push(`cases.${seedCase.id}: unknown user ${user}`)
   }
   for (const id of duplicates(seed.cases.map(c => c.id))) errors.push(`cases: id "${id}" is not unique`)
+  checkPublic(root, seed, clients, matters, errors, open)
   return { errors, open }
+}
+
+/**
+ * F47: the list of the public seed and its snapshots. Before the first fetch (no folder public/register) the missing
+ * snapshots are one open item; after it, each missing, changed or extra file is an error.
+ */
+function checkPublic(root, seed, clients, matters, errors, open) {
+  const set = loadPublic(root)
+  const where = 'public/applications.json'
+  if (!ISO_DATE.test(set.selectedAt)) errors.push(`${where}: selectedAt is not an ISO date`)
+  if (set.tools.join() !== PUBLIC_TOOLS.join()) errors.push(`${where}: tools must be ${PUBLIC_TOOLS.join(', ')}`)
+  const applications = set.applications.map(a => a.application)
+  for (const number of duplicates(applications)) errors.push(`${where}: ${number} is listed twice`)
+  for (const number of duplicates(set.applications.map(a => a.publication))) errors.push(`${where}: publication ${number} is listed twice`)
+  for (const m of seed.matters) if (!applications.includes(m.application)) errors.push(`${where}: the seed matter ${m.application} is not listed`)
+  for (const a of set.applications) {
+    const at = `${where} ${a.application}`
+    if (!/^EP\d{8}$/.test(a.application)) errors.push(`${at}: not an EP application number`)
+    if (!/^EP\d{7}$/.test(a.publication)) errors.push(`${at}: publication ${a.publication} is not an EP publication number without a kind code`)
+    if (!clients.has(a.client)) errors.push(`${at}: unknown client ${a.client}`)
+    if (!PUBLIC_SOURCES.includes(a.source)) errors.push(`${at}: unknown source "${a.source}"`)
+    if (a.source === 'seed' && matters.get(a.application)?.client !== a.client) errors.push(`${at}: not a seed matter of client ${a.client}`)
+    if (a.source === 'family' && !matters.has(a.familyOf)) errors.push(`${at}: familyOf must name a seed matter`)
+    if (a.source !== 'family' && a.familyOf !== undefined) errors.push(`${at}: familyOf is only for the source family`)
+  }
+  const registerDir = join(root, 'public', 'register')
+  if (!existsSync(registerDir)) {
+    open.push(`public: no register snapshot of the ${applications.length} applications yet; run fetch/fetch-public.mjs (needs a FlowLeap account)`)
+    return
+  }
+  for (const folder of readdirSync(registerDir)) if (!applications.includes(folder)) errors.push(`public/register/${folder}: not in ${where}`)
+  for (const a of set.applications) {
+    for (const tool of PUBLIC_TOOLS) if (!a.register[tool]) errors.push(`public/register/${a.application}/${tool}.json is missing`)
+    for (const [tool, snapshot] of Object.entries(a.register)) {
+      const file = `public/register/${a.application}/${tool}.json`
+      if (!PUBLIC_TOOLS.includes(tool) || snapshot.tool !== tool) errors.push(`${file}: unknown or mismatched tool`)
+      if (Object.keys(snapshot).sort().join() !== SNAPSHOT_FIELDS.join()) errors.push(`${file}: the fields must be ${SNAPSHOT_FIELDS.join(', ')}`)
+      if (snapshot.input?.patent_number !== a.publication) errors.push(`${file}: the input is not the publication ${a.publication}`)
+      if (!ISO_DATE.test(String(snapshot.fetchedAt).slice(0, 10))) errors.push(`${file}: no fetchedAt`)
+      if (sha256(canonicalJson(snapshot.body)) !== snapshot.sha256) errors.push(`${file}: body differs from its sha256`)
+      for (const kind of secretsIn(readFileSync(join(a.dir, `${tool}.json`), 'utf8'))) errors.push(`${file}: holds ${kind}`)
+    }
+  }
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {

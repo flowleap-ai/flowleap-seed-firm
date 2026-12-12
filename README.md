@@ -48,6 +48,8 @@ A user may see a matter when the user is in its client group (`client-<id>`) or 
 | `matters/<application>/documents/<NN>.pdf` | The register PDF; NN is the row of the download list |
 | `matters/<application>/text-fixtures/<NN>.flowleap-ocr-text.{txt,pdf}` | A test fixture that FlowLeap made, not a register copy: the text of letter NN by OCR, and the PDF with a text layer that `fetch/make-text-fixtures.mjs` writes from it (see [Text fixtures](#text-fixtures-made-by-flowleap)) |
 | `matters/<application>/register/<tool>.json` | The FlowLeap response, its input, fetch time, source and SHA-256: `get_register_biblio` and `get_bibliography` of each matter |
+| `public/applications.json` | F47: the 39 EP applications of the public seed of the firm app, 13 for each client: the 7 seed matters, 2 members of their EPO families, and 30 more applications of the same applicants (see [The public seed](#the-public-seed-f47)) |
+| `public/register/<application>/<tool>.json` | F47: the FlowLeap response for each application of the public seed (`get_register_biblio`, `get_register_events`, `get_legal_status`), in the form of `matters/<application>/register/` |
 
 ## The documents
 
@@ -93,6 +95,15 @@ An error fails the check. An open item is a named gap that a person must fill; i
 ## Fetch and compare the register data
 
 `node fetch/fetch-register.mjs` writes the register snapshots through the FlowLeap CLI (`search_register`, `get_register_biblio`, `get_register_events`, `get_legal_status`, `get_bibliography`). `node check/compare.mjs` fetches them again and fails on any difference, with the matter, the tool and the JSON path. Both need a FlowLeap account with a plan (decision D6). The CLI reads its own credentials; the scripts never read or print one. On 2026-11-10 the CLI account answered `402 subscription_required`, so the `get_register_biblio` and `get_bibliography` snapshots came from the same FlowLeap tools through the FlowLeap MCP server; each snapshot's `source` says so. `compare.mjs` has not run, and the other three tools have no snapshot yet.
+
+## The public seed (F47)
+
+The firm app of a test server loads the applications of `public/applications.json` as its docket (`SEED=public`, flowleap-firm F47). The facts come from the register; the firm, its people and the client relation stay fictional, as above.
+
+- **The list.** 39 applications, selected on 2026-12-12 with the FlowLeap MCP server (`get_family` with the country EP for the 7 seed matters, and `search_register` by applicant). Each entry has its application number, its EP publication number without the kind code, its client, its source (`seed`, `family` or `applicant`) and a note with the register status of that day. The set has pending, granted, withdrawn and refused applications, two with a grant intended, and two with an opposition besides the seed matter `EP21810318`.
+- **The fetch.** `node fetch/fetch-public.mjs [<application>...]` writes the three snapshots of each application through the FlowLeap CLI. A file whose body did not change stays as it is, so a second run on an unchanged register writes nothing. A refused call, or an answer that holds a credential, writes nothing for its application. It needs a FlowLeap account with a plan; the CLI reads its own credentials, and the script never reads or prints one.
+- **The check.** `npm run check` checks the list (numbers, clients, sources, the 7 seed matters) and, after the first fetch, each snapshot: present for each tool, its fields, its input, its SHA-256, and no credential (a FlowLeap API token, a bearer token, a JSON web token, a credential field or an e-mail address). Before the first fetch the missing snapshots are one open item.
+- **Not fetched yet.** On 2026-12-12 no snapshot of `public/register/` exists. The founder runs the fetch with the FlowLeap account of the firm OS; then this section gets the date of the fetch.
 
 ## License
 
