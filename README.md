@@ -49,7 +49,7 @@ A user may see a matter when the user is in its client group (`client-<id>`) or 
 | `matters/<application>/text-fixtures/<NN>.flowleap-ocr-text.{txt,pdf}` | A test fixture that FlowLeap made, not a register copy: the text of letter NN by OCR, and the PDF with a text layer that `fetch/make-text-fixtures.mjs` writes from it (see [Text fixtures](#text-fixtures-made-by-flowleap)) |
 | `matters/<application>/register/<tool>.json` | The FlowLeap response, its input, fetch time, source and SHA-256: `get_register_biblio` and `get_bibliography` of each matter |
 | `public/applications.json` | F47: the 39 EP applications of the public seed of the firm app, 13 for each client: the 7 seed matters, 2 members of their EPO families, and 30 more applications of the same applicants (see [The public seed](#the-public-seed-f47)) |
-| `public/register/<application>/<tool>.json` | F47: the FlowLeap response for each application of the public seed (`get_register_biblio`, `get_register_events`, `get_legal_status`), in the form of `matters/<application>/register/` |
+| `public/register/<application>/<tool>.json` | F47: the FlowLeap response for each application of the public seed (`get_register_biblio`, `get_register_events`, `get_legal_status`, and `get_bibliography` for the priorities and the kind codes), in the form of `matters/<application>/register/` |
 
 ## The documents
 
