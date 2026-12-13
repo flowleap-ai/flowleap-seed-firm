@@ -1,6 +1,6 @@
 # flowleap-seed-firm
 
-The shared seed firm of FlowLeap Patent AI. Every test, verify run, design screenshot and demo uses this one firm ([flowleap-harness#294](https://github.com/flowleap-ai/flowleap-harness/issues/294)). The design and the founder's decisions D1 to D7 are in [the proposal](https://github.com/flowleap-ai/flowleap-harness/blob/claude/seed-firm-294-cdc5ec/flowleap/docs/2026-11-05-seed-firm-proposal.md) (flowleap-harness PR 322).
+The shared seed firm of FlowLeap Patent AI. Every test, verify run, design screenshot and demo uses this one firm. The seed firm was designed on 2026-11-05. This README cites its design decisions as D1 to D7, and each place that cites one says what it decided.
 
 ## What is real and what is fictional
 
@@ -53,7 +53,7 @@ A user may see a matter when the user is in its client group (`client-<id>`) or 
 
 ## The documents
 
-20 EPO documents. Rows 1 to 19 are the download list of the proposal; they were downloaded from the public European Patent Register on 2026-11-05, from each matter's "All documents" page. Rows 20 and 21 of `EP24166597` (the European search report and the Rule 69 reminder to pay the designation and examination fees) came on 2026-11-10 from the same page, with "Selected documents", for the MyEPO double of flowleap-harness. Row 12 (a WIPO copy of the PCT priority document) is not in the package: the applicant wrote it, and the EPO letters already cover its case (decision D3).
+20 EPO documents. Rows 1 to 19 are the download list of the design; they were downloaded from the public European Patent Register on 2026-11-05, from each matter's "All documents" page. Rows 20 and 21 of `EP24166597` (the European search report and the Rule 69 reminder to pay the designation and examination fees) came on 2026-11-10 from the same page, with "Selected documents", for the MyEPO double of flowleap-harness. Row 12 (a WIPO copy of the PCT priority document) is not in the package: the applicant wrote it, and the EPO letters already cover its case (decision D3).
 
 What the PDFs show:
 
@@ -66,7 +66,7 @@ The read fields of `documents.json` (kind, dates, form, reference, printed appli
 
 ## Text fixtures made by FlowLeap
 
-The register copies of the seed are scans with no text layer. A MyEPO Mailbox letter has one (founder decision of 2026-11-12, from one sandbox letter). So, to test the chain that reads a letter's text (the period of an Art. 94(3) letter, and the agent that reads the examiner's objections), the four Form 2001 letters (rows 4, 6, 8 and 16) have a text fixture. **These fixtures are made by FlowLeap. They are not EPO files and not MyEPO Mailbox files.**
+The register copies of the seed are scans with no text layer. A MyEPO Mailbox letter has one (as seen in one sandbox letter; design decision of 2026-11-12). So, to test the chain that reads a letter's text (the period of an Art. 94(3) letter, and the agent that reads the examiner's objections), the four Form 2001 letters (rows 4, 6, 8 and 16) have a text fixture. **These fixtures are made by FlowLeap. They are not EPO files and not MyEPO Mailbox files.**
 
 - **How they are made.** Mistral OCR (`mistral-ocr-latest`, 2026-11-12) read each register copy. The OCR text is in `text-fixtures/<NN>.flowleap-ocr-text.txt`, one `=== page N of M: <register file> page K ===` line per page, with the images left out and the tables written as lines. `node fetch/make-text-fixtures.mjs` writes `<NN>.flowleap-ocr-text.pdf` from it: one PDF page for each page of the register copies, plain Helvetica text in reading order, and no date, so the same text gives the same bytes. `npm run check` fails when a PDF differs from its text.
 - **How they are marked.** The file name says `flowleap-ocr-text`. The PDF's Producer and Subject say "FlowLeap test fixture: text from OCR of the public EP Register copy, not a Mailbox file". The `textFixture` of the letter's entry in `documents.json` names its sources, the OCR, the check by a person, the fixes and the changes. `check/check-seed.mjs` refuses a fixture without the mark, and a file in `text-fixtures/` that no letter names.
