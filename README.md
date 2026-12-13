@@ -53,7 +53,7 @@ A user may see a matter when the user is in its client group (`client-<id>`) or 
 
 ## The documents
 
-20 EPO documents. Rows 1 to 19 are the download list of the proposal; the founder downloaded them on 2026-11-05 from each matter's "All documents" page. Rows 20 and 21 of `EP24166597` (the European search report and the Rule 69 reminder to pay the designation and examination fees) came on 2026-11-10 from the same page, with "Selected documents", for the MyEPO double of flowleap-harness; the founder passed the register bot check. Row 12 (a WIPO copy of the PCT priority document) is not in the package: the applicant wrote it, and the EPO letters already cover its case (decision D3).
+20 EPO documents. Rows 1 to 19 are the download list of the proposal; they were downloaded from the public European Patent Register on 2026-11-05, from each matter's "All documents" page. Rows 20 and 21 of `EP24166597` (the European search report and the Rule 69 reminder to pay the designation and examination fees) came on 2026-11-10 from the same page, with "Selected documents", for the MyEPO double of flowleap-harness. Row 12 (a WIPO copy of the PCT priority document) is not in the package: the applicant wrote it, and the EPO letters already cover its case (decision D3).
 
 What the PDFs show:
 
@@ -103,7 +103,7 @@ The firm app of a test server loads the applications of `public/applications.jso
 - **The list.** 39 applications, selected on 2026-12-12 with the FlowLeap MCP server (`get_family` with the country EP for the 7 seed matters, and `search_register` by applicant). Each entry has its application number, its EP publication number without the kind code, its client, its source (`seed`, `family` or `applicant`) and a note with the register status of that day. The set has pending, granted, withdrawn and refused applications, two with a grant intended, and two with an opposition besides the seed matter `EP21810318`.
 - **The fetch.** `node fetch/fetch-public.mjs [<application>...]` writes the four snapshots of each application through the FlowLeap CLI. A file whose body did not change stays as it is, so a second run on an unchanged register writes nothing. A refused call, or an answer that holds a credential, writes nothing for its application. It needs a FlowLeap account with a plan; the CLI reads its own credentials, and the script never reads or prints one.
 - **The check.** `npm run check` checks the list (numbers, clients, sources, the 7 seed matters) and, after the first fetch, each snapshot: present for each tool, its fields, its input, its SHA-256, and no credential (a FlowLeap API token, a bearer token, a JSON web token, a credential field or an e-mail address). Before the first fetch the missing snapshots are one open item.
-- **Not fetched yet.** On 2026-12-12 no snapshot of `public/register/` exists. The founder runs the fetch with the FlowLeap account of the firm OS; then this section gets the date of the fetch.
+- **Not fetched yet.** On 2026-12-12 no snapshot of `public/register/` exists. A maintainer runs the fetch with a FlowLeap account; then this section gets the date of the fetch.
 
 ## License
 
